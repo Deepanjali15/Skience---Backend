@@ -6,8 +6,10 @@ const app = express();
 const PORT = 5000; // or any port you like
 
 // Replace with your own MongoDB connection string
-const mongoURI = 'mongodb://localhost:27017/skienceDB';
+import dotenv from 'dotenv';
+dotenv.config();
 
+const mongoURI = process.env.MONGO_URI;
 mongoose.connect(mongoURI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
